@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ata de Reunião — Okamoto | 14/04/2026</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:   #1a4731;
+      --green-mid:    #2d6a4f;
+      --green-light:  #52b788;
+      --green-pale:   #d8f3dc;
+      --amber:        #e76f51;
+      --amber-light:  #fff0eb;
+      --blue:         #2b7cb3;
+      --blue-light:   #e8f4fd;
+      --gray-100:     #f8f9fa;
+      --gray-200:     #e9ecef;
+      --gray-400:     #adb5bd;
+      --gray-600:     #6c757d;
+      --gray-800:     #343a40;
+      --white:        #ffffff;
+      --shadow-sm:    0 1px 3px rgba(0,0,0,.08);
+      --shadow-md:    0 4px 16px rgba(0,0,0,.10);
+      --radius:       10px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f0f4f1;
+      color: var(--gray-800);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    /* ── Hero Header ── */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, var(--green-light) 100%);
+      color: var(--white);
+      padding: 3rem 2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 20px;
+      padding: .3rem 1rem;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      margin-bottom: .5rem;
+    }
+    .hero .subtitle {
+      font-size: 1rem;
+      opacity: .85;
+      margin-bottom: 2rem;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .8rem;
+      font-size: .85rem;
+    }
+    .meta-chip {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 20px;
+      padding: .3rem .9rem;
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .meta-chip svg { width:14px; height:14px; flex-shrink:0; }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ── Section Title ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 1.1rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--green-pale);
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .section-title .icon {
+      width: 28px; height: 28px;
+      background: var(--green-pale);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Participants ── */
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: .8rem;
+    }
+    .participant-card {
+      background: var(--gray-100);
+      border-radius: 8px;
+      padding: .9rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      border-left: 4px solid var(--green-light);
+    }
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--green-mid);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .participant-name { font-weight: 600; font-size: .9rem; }
+    .participant-role { font-size: .78rem; color: var(--gray-600); }
+
+    /* ── Executive Summary ── */
+    .summary-text {
+      font-size: .95rem;
+      line-height: 1.8;
+      color: var(--gray-800);
+      background: var(--green-pale);
+      border-left: 4px solid var(--green-mid);
+      border-radius: 0 8px 8px 0;
+      padding: 1.1rem 1.3rem;
+    }
+
+    /* ── Topics ── */
+    .topic-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .topic-item {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .8rem 1rem;
+      background: var(--gray-100);
+      border-radius: 8px;
+      font-size: .9rem;
+    }
+    .topic-num {
+      min-width: 26px; height: 26px;
+      background: var(--green-mid);
+      color: var(--white);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: .75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: .05rem;
+    }
+    .topic-title { font-weight: 600; margin-bottom: .2rem; }
+    .topic-desc { color: var(--gray-600); font-size: .85rem; line-height: 1.5; }
+
+    /* ── Key Points ── */
+    .keypoints-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: .8rem;
+    }
+    .kp-card {
+      background: var(--blue-light);
+      border-radius: 8px;
+      padding: 1rem;
+      border-top: 3px solid var(--blue);
+      font-size: .88rem;
+    }
+    .kp-card strong { display: block; margin-bottom: .3rem; color: var(--blue); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+
+    /* ── Action Items ── */
+    .actions-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .action-item {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .85rem 1rem;
+      background: var(--gray-100);
+      border-radius: 8px;
+      font-size: .9rem;
+    }
+    .action-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: .1rem;
+    }
+    .action-icon.green { background: #d8f3dc; }
+    .action-icon.amber { background: #fff0eb; }
+    .action-icon svg { width: 16px; height: 16px; }
+    .action-text { flex: 1; }
+    .action-owner { font-size: .78rem; color: var(--gray-600); margin-top: .2rem; }
+    .action-date {
+      font-size: .76rem;
+      background: var(--green-pale);
+      color: var(--green-dark);
+      border-radius: 20px;
+      padding: .15rem .6rem;
+      white-space: nowrap;
+      align-self: center;
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+    .action-date.amber { background: var(--amber-light); color: var(--amber); }
+
+    /* ── Conclusions ── */
+    .conclusions-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .conclusion-item {
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+      font-size: .9rem;
+    }
+    .check-icon {
+      width: 22px; height: 22px;
+      background: var(--green-pale);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: .15rem;
+    }
+    .check-icon svg { width: 12px; height: 12px; }
+
+    /* ── Open Issues ── */
+    .issues-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .issue-item {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .8rem 1rem;
+      background: var(--amber-light);
+      border-radius: 8px;
+      border-left: 4px solid var(--amber);
+      font-size: .9rem;
+    }
+    .issue-badge {
+      background: var(--amber);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 700;
+      border-radius: 4px;
+      padding: .1rem .4rem;
+      flex-shrink: 0;
+      margin-top: .2rem;
+      letter-spacing: .04em;
+    }
+
+    /* ── Strategy Visual ── */
+    .strategy-spiral {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+      margin: .5rem 0;
+    }
+    .spiral-step {
+      text-align: center;
+      padding: .8rem 1.1rem;
+      background: var(--green-pale);
+      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      min-width: 120px;
+    }
+    .spiral-arrow {
+      font-size: 1.3rem;
+      color: var(--green-light);
+      padding: 0 .3rem;
+    }
+
+    /* ── Companies Target ── */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: .5rem;
+    }
+    .companies-col h4 {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--gray-600);
+      margin-bottom: .5rem;
+      font-weight: 700;
+    }
+    .company-tag {
+      display: inline-block;
+      background: var(--white);
+      border: 1.5px solid var(--green-light);
+      color: var(--green-dark);
+      border-radius: 20px;
+      padding: .25rem .75rem;
+      font-size: .82rem;
+      font-weight: 600;
+      margin: .2rem .2rem .2rem 0;
+    }
+    .company-tag.dairy { border-color: var(--blue); color: var(--blue); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .78rem;
+      color: var(--gray-400);
+      border-top: 1px solid var(--gray-200);
+      margin-top: 1rem;
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: white; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .card { box-shadow: none; border: 1px solid var(--gray-200); }
+    }
+
+    @media (max-width: 600px) {
+      .companies-grid { grid-template-columns: 1fr; }
+      .strategy-spiral { flex-direction: column; gap: .4rem; }
+      .spiral-arrow { transform: rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<header class="hero">
+  <div class="hero-badge">Ata de Reunião</div>
+  <h1>Estratégia Comercial — Projeto Okamoto</h1>
+  <p class="subtitle">Nutrição Animal · Setores Leiteiro e Avicultura</p>
+  <div class="meta-row">
+    <span class="meta-chip">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      14 de Abril de 2026
+    </span>
+    <span class="meta-chip">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      17h31 · 15 minutos
+    </span>
+    <span class="meta-chip">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      3 Participantes
+    </span>
+    <span class="meta-chip">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Goiânia / Remoto
+    </span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ══ PARTICIPANTES ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      Participantes
+    </div>
+    <div class="participants-grid">
+      <div class="participant-card">
+        <div class="avatar">LP</div>
+        <div>
+          <div class="participant-name">Luiz Portal</div>
+          <div class="participant-role">Estratégia Comercial / Facilitador</div>
+        </div>
+      </div>
+      <div class="participant-card">
+        <div class="avatar">VL</div>
+        <div>
+          <div class="participant-name">Victor Leonel</div>
+          <div class="participant-role">Representante de Vendas — Campo</div>
+        </div>
+      </div>
+      <div class="participant-card">
+        <div class="avatar">LC</div>
+        <div>
+          <div class="participant-name">Lucas Coutinho</div>
+          <div class="participant-role">Equipe Comercial / Suporte</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RESUMO EXECUTIVO ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/></svg>
+      </span>
+      Resumo Executivo
+    </div>
+    <p class="summary-text">
+      Reunião de alinhamento estratégico para definir o plano de entrada do produto Okamoto nos mercados de nutrição animal (leiteiro e avicultura) na região de Goiás. O time decidiu adotar uma <strong>abordagem por projeto-piloto técnico</strong>, priorizando clientes de grande porte para gerar casos de uso documentados que sirvam de alavanca comercial para a carteira mais ampla. A estratégia "espiral" foi acordada: iniciar pelos maiores players, validar os resultados com dados técnicos e, a partir disso, expandir progressivamente para o restante do mercado. A reunião terminou com compromissos claros de próximas ações e com Victor comprometido a apresentar o plano ao seu gestor ainda nesta semana.
+    </p>
+  </div>
+
+  <!-- ══ ASSUNTOS ABORDADOS ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </span>
+      Assuntos Abordados
+    </div>
+    <ul class="topic-list">
+      <li class="topic-item">
+        <div class="topic-num">1</div>
+        <div>
+          <div class="topic-title">Levantamento da carteira de prospecção</div>
+          <div class="topic-desc">Identificados aproximadamente 20 prospects no setor leiteiro e ~10 na avicultura. O número menor na avicultura reflete o porte maior das empresas-alvo, que são integradoras de grande escala.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">2</div>
+        <div>
+          <div class="topic-title">Posicionamento do produto vs. DDG/DDGS</div>
+          <div class="topic-desc">O produto Okamoto é tecnicamente superior ao DDG/DDGS convencional, mas a maioria dos clientes ainda desconhece essa diferença. O risco apontado foi de o produto ser percebido como "mais um DDGS melhorado" se a abordagem comercial não for tecnicamente embasada.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">3</div>
+        <div>
+          <div class="topic-title">Estratégia de projeto-piloto e homologação</div>
+          <div class="topic-desc">Proposta de realizar testes de homologação com clientes-âncora, documentar os resultados de forma comercial (com números e evidências) e usar esses cases para abrir portas nos demais prospects.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">4</div>
+        <div>
+          <div class="topic-title">Seleção de clientes-âncora prioritários</div>
+          <div class="topic-desc">Foco inicial em nomes de grande impacto no mercado regional. Na avicultura, BRF foi destacada como cliente estratégico (porta aberta confirmada). Também foram citados Friato, Super Frango e São Salvador. No leiteiro, um produtor de Goiás entre os top 100 mil foi referenciado por Victor.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">5</div>
+        <div>
+          <div class="topic-title">Abordagem comercial: venda técnica, não empurrada</div>
+          <div class="topic-desc">Consensus de que a abordagem correta é chegar como "parceiro trazendo uma oportunidade de teste", e não como vendedor querendo trocar formulação. Isso reduz a resistência natural do cliente à mudança.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">6</div>
+        <div>
+          <div class="topic-title">Visão de médio prazo: workshop e eventos em Goiânia</div>
+          <div class="topic-desc">Após consolidação dos primeiros cases, a intenção é promover um workshop em Goiânia, aproveitando a infraestrutura das instituições do agronegócio local. Esse movimento viria apenas depois de o produto ter tração comprovada.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">7</div>
+        <div>
+          <div class="topic-title">Status da lista de homologação (Aurélio)</div>
+          <div class="topic-desc">A listagem detalhada preparada pelo Aurélio ainda não estava pronta. Diante disso, Luiz ajustou a estratégia para apresentar o plano ao Victor sem os nomes específicos, mantendo o andamento do processo.</div>
+        </div>
+      </li>
+      <li class="topic-item">
+        <div class="topic-num">8</div>
+        <div>
+          <div class="topic-title">Evento COAN e visita a Goiânia na semana seguinte</div>
+          <div class="topic-desc">Victor informou que estará em Goiânia na semana de 20/04 para o evento COAN (bovinocultura de corte). O grupo aproveitará a proximidade para realizar visita presencial e alinhar agenda com o gestor de Victor.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ══ PONTOS-CHAVE ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </span>
+      Pontos-Chave
+    </div>
+    <div class="keypoints-grid">
+      <div class="kp-card">
+        <strong>🎯 Estratégia Espiral</strong>
+        Partir dos maiores clientes → gerar cases → expandir progressivamente. Evitar pulverização comercial no início.
+      </div>
+      <div class="kp-card">
+        <strong>🧪 Prova Técnica Obrigatória</strong>
+        Sem dados de teste concretos, o produto será equiparado ao DDG comum. O piloto é pré-requisito para qualquer venda de escala.
+      </div>
+      <div class="kp-card">
+        <strong>🤝 Porta Aberta na BRF</strong>
+        BRF foi apontada como cliente estratégico com acesso confirmado — suficiente para validar o produto na avicultura industrial.
+      </div>
+      <div class="kp-card">
+        <strong>📋 Aprovação Hierárquica Necessária</strong>
+        Victor precisa de aval do seu gestor antes de avançar. Nenhum representante fecha operações sem passar pela diretoria/gerência.
+      </div>
+      <div class="kp-card">
+        <strong>🌀 Diferencial Comercial</strong>
+        A abordagem é "oportunidade de teste", não venda direta. Reduz resistência e abre espaço para demonstração técnica.
+      </div>
+      <div class="kp-card">
+        <strong>📍 Goiânia como Hub</strong>
+        Região com infraestrutura de agronegócio consolidada. Alvo para workshop futuro após primeiros cases regionais.
+      </div>
+    </div>
+
+    <div style="margin-top:1.2rem;">
+      <p style="font-size:.82rem; color:var(--gray-600); font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.6rem;">Estratégia Visual — Modelo Espiral</p>
+      <div class="strategy-spiral">
+        <div class="spiral-step">Clientes<br>Âncora<br><small style="font-weight:400;color:var(--green-mid)">(Piloto)</small></div>
+        <div class="spiral-arrow">→</div>
+        <div class="spiral-step">Cases<br>Documentados<br><small style="font-weight:400;color:var(--green-mid)">(Prova)</small></div>
+        <div class="spiral-arrow">→</div>
+        <div class="spiral-step">Carteira<br>Ampla<br><small style="font-weight:400;color:var(--green-mid)">(Escala)</small></div>
+        <div class="spiral-arrow">→</div>
+        <div class="spiral-step">Workshop<br>/ Evento<br><small style="font-weight:400;color:var(--green-mid)">(Massa)</small></div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.3rem;">
+      <p style="font-size:.82rem; color:var(--gray-600); font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.6rem;">Empresas-Alvo Identificadas</p>
+      <div class="companies-grid">
+        <div class="companies-col">
+          <h4>🐔 Avicultura</h4>
+          <span class="company-tag">BRF</span>
+          <span class="company-tag">Friato</span>
+          <span class="company-tag">Super Frango</span>
+          <span class="company-tag">São Salvador</span>
+        </div>
+        <div class="companies-col">
+          <h4>🐄 Leiteiro</h4>
+          <span class="company-tag dairy">Gustavo (Goiás)</span>
+          <span class="company-tag dairy">+19 prospects mapeados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ATIVIDADES FUTURAS ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </span>
+      Atividades Futuras / Próximos Passos
+    </div>
+    <ul class="actions-list">
+      <li class="action-item">
+        <div class="action-icon green">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        </div>
+        <div class="action-text">
+          <div>Luiz envia link de apresentação ao Victor para revisão da estratégia discutida</div>
+          <div class="action-owner">Responsável: Luiz Portal</div>
+        </div>
+        <span class="action-date">15/04/2026</span>
+      </li>
+      <li class="action-item">
+        <div class="action-icon amber">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#e76f51" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="action-text">
+          <div>Victor apresenta o plano comercial ao seu gestor (aguardando janela na agenda — gestor em feira)</div>
+          <div class="action-owner">Responsável: Victor Leonel</div>
+        </div>
+        <span class="action-date amber">Semana 14/04</span>
+      </li>
+      <li class="action-item">
+        <div class="action-icon green">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="action-text">
+          <div>Victor confirma grade do evento COAN e horário da visita dos representantes em Goiânia (local: "dois IPS")</div>
+          <div class="action-owner">Responsável: Victor Leonel</div>
+        </div>
+        <span class="action-date">Semana 20/04</span>
+      </li>
+      <li class="action-item">
+        <div class="action-icon green">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="action-text">
+          <div>Visita presencial em Goiânia com Lucas, Guilherme e Victor — alinhamento presencial e almoço de estratégia</div>
+          <div class="action-owner">Responsáveis: Lucas Coutinho, Luiz Portal, Victor Leonel</div>
+        </div>
+        <span class="action-date">Semana 20/04</span>
+      </li>
+      <li class="action-item">
+        <div class="action-icon amber">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#e76f51" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="action-text">
+          <div>Iniciar prospecção ativa junto aos 20 clientes leiteiros e 10 de avicultura com abordagem de projeto-piloto técnico</div>
+          <div class="action-owner">Responsável: Equipe Comercial</div>
+        </div>
+        <span class="action-date amber">A definir</span>
+      </li>
+      <li class="action-item">
+        <div class="action-icon amber">
+          <svg fill="none" viewBox="0 0 24 24" stroke="#e76f51" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="action-text">
+          <div>Aurélio finaliza listagem de homologação para integração ao plano comercial</div>
+          <div class="action-owner">Responsável: Aurélio (suporte técnico)</div>
+        </div>
+        <span class="action-date amber">Pendente</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ══ CONCLUSÕES ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </span>
+      Conclusões
+    </div>
+    <ul class="conclusions-list">
+      <li class="conclusion-item">
+        <div class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>A estratégia de projeto-piloto técnico foi <strong>unanimemente validada</strong> como o caminho correto de entrada no mercado — sem teste, não há argumento comercial suficiente.</span>
+      </li>
+      <li class="conclusion-item">
+        <div class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>O modelo espiral foi <strong>adotado como diretriz estratégica</strong>: maiores clientes primeiro, depois expansão progressiva para o restante da carteira.</span>
+      </li>
+      <li class="conclusion-item">
+        <div class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>A BRF foi confirmada como <strong>cliente estratégico prioritário</strong> na avicultura, com acesso viabilizado por Victor.</span>
+      </li>
+      <li class="conclusion-item">
+        <div class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Victor está alinhado com a proposta e <strong>comprometido em levar ao gestor</strong> para obter aprovação e avançar com as abordagens de campo.</span>
+      </li>
+      <li class="conclusion-item">
+        <div class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>A visita presencial em Goiânia na semana seguinte foi <strong>acordada informalmente</strong>, a ser confirmada conforme agenda do evento COAN.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ══ TEMAS EM ABERTO ══ -->
+  <div class="card">
+    <div class="section-title">
+      <span class="icon">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2d6a4f" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </span>
+      Temas em Aberto
+    </div>
+    <ul class="issues-list">
+      <li class="issue-item">
+        <span class="issue-badge">PENDENTE</span>
+        <div>
+          <strong>Listagem de homologação não finalizada (Aurélio)</strong><br>
+          <span style="font-size:.84rem;color:var(--gray-600);">A lista de nomes/empresas para homologação ainda não estava pronta. Impacto: apresentação foi adaptada sem os nomes específicos. Necessário obter essa listagem para completar o plano de ação.</span>
+        </div>
+      </li>
+      <li class="issue-item">
+        <span class="issue-badge">AGUARDANDO</span>
+        <div>
+          <strong>Aprovação do gestor de Victor</strong><br>
+          <span style="font-size:.84rem;color:var(--gray-600);">Qualquer avanço nas abordagens de campo depende da validação interna por parte da gerência/diretoria de Victor. Gestor estava em feira na semana de 14/04.</span>
+        </div>
+      </li>
+      <li class="issue-item">
+        <span class="issue-badge">A CONFIRMAR</span>
+        <div>
+          <strong>Agenda exata do evento COAN em Goiânia</strong><br>
+          <span style="font-size:.84rem;color:var(--gray-600);">Victor indicou que o evento provavelmente começaria na quarta-feira (22/04), mas precisava confirmar horários. O local ("dois IPS") fica distante da cidade.</span>
+        </div>
+      </li>
+      <li class="issue-item">
+        <span class="issue-badge">ABERTO</span>
+        <div>
+          <strong>Definição dos primeiros clientes-âncora no segmento leiteiro</strong><br>
+          <span style="font-size:.84rem;color:var(--gray-600);">Enquanto a BRF está confirmada para avicultura, o segmento leiteiro ainda não tem um cliente-âncora oficialmente definido para iniciar o projeto-piloto.</span>
+        </div>
+      </li>
+      <li class="issue-item">
+        <span class="issue-badge">ABERTO</span>
+        <div>
+          <strong>Cronograma formal do projeto-piloto</strong><br>
+          <span style="font-size:.84rem;color:var(--gray-600);">Não foram definidos prazos, KPIs ou métricas de sucesso para os testes de homologação. Esses elementos precisam ser formalizados após aprovação do gestor.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+</main>
+
+<footer>
+  <p>Ata gerada em 16/04/2026 · Projeto Okamoto — Ecossistema Live</p>
+  <p style="margin-top:.3rem;">Documento confidencial — uso interno</p>
+</footer>
+
+</body>
+</html>
